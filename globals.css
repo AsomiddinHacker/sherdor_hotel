@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cinzel Decorative', serif;
+  --font-body: 'Raleway', sans-serif;
+  --font-mono: 'Courier New', monospace;
+
+  --color-midnight: #020617;
+  --color-midnight-50: #0a1628;
+  --color-midnight-100: #0d1f3c;
+  --color-gold: #FACC15;
+  --color-gold-light: #FDE047;
+  --color-gold-muted: #CA8A04;
+  --color-silk: #C4A882;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: #020617;
+  color: #e2e8f0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FACC15, #CA8A04);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FDE047;
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(250, 204, 21, 0.1);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Gold shimmer text */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #CA8A04 0%,
+    #FACC15 25%,
+    #FDE047 50%,
+    #FACC15 75%,
+    #CA8A04 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Noise texture overlay */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Geometric pattern overlay */
+.geo-pattern {
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      rgba(250, 204, 21, 0.02) 0px,
+      rgba(250, 204, 21, 0.02) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(250, 204, 21, 0.02) 0px,
+      rgba(250, 204, 21, 0.02) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+}
+
+/* Gold border gradient */
+.gold-border {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.gold-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.6), transparent, rgba(250, 204, 21, 0.2));
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 20px rgba(250, 204, 21, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(250, 204, 21, 0.7); }
+}
+
+@keyframes borderSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Star particle */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(250, 204, 21, 0.6);
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* Input focus styles */
+.input-gold {
+  background: rgba(10, 22, 40, 0.72);
+  border: 1px solid rgba(250, 204, 21, 0.12);
+  color: #e2e8f0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-gold:focus {
+  outline: none;
+  border-color: rgba(250, 204, 21, 0.6);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.1), 0 0 20px rgba(250, 204, 21, 0.2);
+}
+
+/* Button gold gradient */
+.btn-gold {
+  background: linear-gradient(135deg, #CA8A04, #FACC15, #FDE047);
+  background-size: 200% auto;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shadow-gold-sm {
+  box-shadow: 0 14px 40px rgba(250, 204, 21, 0.18);
+}
+
+.shadow-gold-glow {
+  box-shadow: 0 0 30px rgba(250, 204, 21, 0.35);
+}
+
+.shadow-glass {
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+}
+
+.animate-pulse-gold {
+  animation: pulseGold 2.8s ease-in-out infinite;
+}
+
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 0 25px rgba(250, 204, 21, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Room card hover effect */
+.room-card {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(250, 204, 21, 0.15);
+}
+
+/* Section transitions */
+section {
+  position: relative;
+}
+
+/* Toast overrides */
+.toast-gold {
+  background: rgba(10, 22, 40, 0.95) !important;
+  border: 1px solid rgba(250, 204, 21, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Diagonal section divider */
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
